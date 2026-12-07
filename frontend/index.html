@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f4e5f">
+  <title>Daftar Tugas</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <h1>Daftar Tugas</h1>
+      <p id="summary" class="summary" aria-live="polite"></p>
+    </header>
+
+    <form id="task-form" class="form">
+      <input type="hidden" id="task-id">
+      <label class="field grow">
+        <span>Judul tugas</span>
+        <input id="title" type="text" maxlength="150" required placeholder="Contoh: Kumpulkan laporan PDF">
+      </label>
+      <label class="field">
+        <span>Prioritas</span>
+        <select id="priority">
+          <option value="rendah">Rendah</option>
+          <option value="sedang" selected>Sedang</option>
+          <option value="tinggi">Tinggi</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Tenggat</span>
+        <input id="due_date" type="date">
+      </label>
+      <label class="field full">
+        <span>Catatan (opsional)</span>
+        <input id="description" type="text" placeholder="Detail singkat">
+      </label>
+      <div class="actions full">
+        <button type="submit" id="save-btn" class="btn primary">Tambah tugas</button>
+        <button type="button" id="cancel-btn" class="btn" hidden>Batal edit</button>
+      </div>
+    </form>
+
+    <nav class="filters" aria-label="Filter tugas">
+      <button class="chip active" data-status="semua">Semua</button>
+      <button class="chip" data-status="aktif">Belum selesai</button>
+      <button class="chip" data-status="selesai">Selesai</button>
+    </nav>
+
+    <ul id="task-list" class="list"></ul>
+    <p id="empty" class="empty" hidden>Belum ada tugas. Tambahkan tugas pertamamu di atas.</p>
+    <p id="error" class="error" role="alert" hidden></p>
+  </main>
+  <script src="js/app.js"></script>
+</body>
+</html>
